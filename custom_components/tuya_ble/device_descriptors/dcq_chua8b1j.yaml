@@ -15,4 +15,3 @@ entities:
       dp_id: 104
       dp_type: 2
       options: [Small, Medium, Large]
-      enum_values: [1, 2, 3]
