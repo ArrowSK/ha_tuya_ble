@@ -76,7 +76,7 @@ class TeslaState:
         try:
             datapoint = self.device.datapoints.get_or_create(dp_id, dp_type, value)
             await datapoint.set_value(value)
-        except Exception:
+        except BaseException:
             # Failure can occur after the device accepted a command.
             self._cancel_timer()
             self.session.invalidate()
@@ -97,6 +97,8 @@ class TeslaState:
 
     def invalidate(self) -> None:
         self._cancel_timer()
+        self._expected = None
+        self.area = None
         self.session.invalidate()
 
     def close(self) -> None:
