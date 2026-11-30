@@ -864,7 +864,11 @@ async def _async_detect_with_login(
     device-info request, so another login cannot help.
     """
     answered = False
-    for profile in ConnectionProfile:
+    # Only the PTY010 reverse-engineering client uses these extra markers.
+    profiles = [p for p in ConnectionProfile if p not in (ConnectionProfile.V0_20, ConnectionProfile.V3_20)]
+    if (credentials.category, credentials.product_id) == ("dcq", "chua8b1j"):
+        profiles = [ConnectionProfile.V0_20, ConnectionProfile.V3_20, *profiles]
+    for profile in profiles:
         _LOGGER.debug(
             "%s: Verifying connection profile %s with the %s login",
             ble_device.address,
