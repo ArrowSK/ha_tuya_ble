@@ -402,6 +402,11 @@ async def async_setup_entry(  # noqa: S7503
 ) -> None:
     """Set up Tuya BLE switch entities for the config entry."""
     data: TuyaBLEData = hass.data[DOMAIN][entry.entry_id]
+    if (data.device.category, data.device.product_id) == ("dcq", "chua8b1j"):
+        from .tesla_laser_entity import TeslaLaserSwitch
+
+        async_add_entities([TeslaLaserSwitch(hass, data.coordinator, data.device, data.product)])
+        return
     mappings = get_mapping_by_device(data.device)
     entities: list[TuyaBLESwitch] = []
     for switch_mapping in mappings:
