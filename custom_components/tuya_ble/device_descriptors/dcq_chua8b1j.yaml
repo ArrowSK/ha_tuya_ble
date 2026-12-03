@@ -1,0 +1,24 @@
+category: dcq
+product_id: chua8b1j
+device_name: TESLA Smart Laser Dot Cat
+model_name: PTY010
+manufacturer: TESLA Smart
+entities:
+  sensor:
+    - translation_key: timer_table_diagnostic
+      name: Timer table diagnostic
+      dp_id: 103
+      dp_type: 0
+      enabled_by_default: false
+      force_add: false
+  switch:
+    - translation_key: laser_power
+      name: Laser power
+      dp_id: 105
+      dp_type: 1
+  select:
+    - translation_key: play_area
+      name: Play area
+      dp_id: 104
+      dp_type: 2
+      options: [Small, Medium, Large]

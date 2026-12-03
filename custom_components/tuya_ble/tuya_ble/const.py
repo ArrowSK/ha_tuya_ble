@@ -65,6 +65,8 @@ SECURITY_FLAG_V2_SESSION = 15
 class ConnectionProfile(StrEnum):
     """Verified FD50 handshake variants, independent of the report version."""
 
+    V0_20 = "v0_20"
+    V3_20 = "v3_20"
     V4_20 = "v4_20"
     V2_20 = "v2_20"
     V4_MTU = "v4_mtu"
@@ -76,6 +78,10 @@ class ConnectionProfile(StrEnum):
     @property
     def info_version(self) -> int:
         """Return the initial device-info frame's protocol marker."""
+        if self == self.V0_20:
+            return 0
+        if self == self.V3_20:
+            return 3
         return 2 if self in (self.V2_20, self.V2_MTU, self.V2_APP) else 4
 
     @property
